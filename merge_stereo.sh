@@ -1,8 +1,17 @@
 #!/usr/bin/env bash
-# Usage: ./merge_stereo.sh [OPTIONS] /path/to/folder
+# merge_stereo.sh — Tascam Model 12/16/24n quick-mix converter
+#
+# Tascam Model-series recorders (12, 16, 24n, etc.) write each track as a
+# separate mono WAV file per session folder. The stereo mix bus is recorded
+# across two tracks: TR11 (left) and TR12 (right) by default. This script
+# walks a folder of session subfolders, finds those two mono files in each,
+# merges them into a single stereo WAV, and normalises the output to a target
+# integrated loudness (default: -16 LUFS) using a two-pass ffmpeg analysis.
+#
+# Usage: ./merge_stereo.sh [OPTIONS] /path/to/sessions
 #
 # Options:
-#   -o DIR      Output directory (default: ./stereo_output)
+#   -o DIR      Output directory (default: <source>/stereo_output)
 #   -l TRACK    Left channel track suffix, e.g. TR11 (default: TR11)
 #   -r TRACK    Right channel track suffix, e.g. TR12 (default: TR12)
 #   -t LUFS     Target integrated loudness in LUFS (default: -16)
